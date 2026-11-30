@@ -120,8 +120,14 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('New 6-digit verification code sent to $email!'),
-          backgroundColor: DriverColors.primaryOrange,
+          content: Text(
+            'New 6-digit verification code sent to $email!',
+            style: const TextStyle(
+              color: DriverColors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          backgroundColor: DriverColors.brandYellow,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -145,8 +151,14 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('All driver registration steps pre-filled!'),
-        backgroundColor: DriverColors.primaryOrange,
+        content: Text(
+          'All driver registration steps pre-filled!',
+          style: TextStyle(
+            color: DriverColors.textPrimary,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        backgroundColor: DriverColors.brandYellow,
         duration: Duration(seconds: 2),
       ),
     );
@@ -443,8 +455,8 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF2563EB),
-              foregroundColor: Colors.white,
+              backgroundColor: DriverColors.brandYellow,
+              foregroundColor: DriverColors.textPrimary,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () async {
@@ -470,7 +482,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
-            Icon(Icons.vpn_key_rounded, color: Color(0xFF2563EB), size: 24),
+            Icon(Icons.vpn_key_rounded, color: DriverColors.brandYellowIcon, size: 24),
             SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -525,12 +537,18 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
               });
               _showSocialConnectedDialog(provider, _nameController.text, _emailController.text);
             },
-            child: const Text('Use Demo Driver', style: TextStyle(color: Color(0xFF2563EB), fontWeight: FontWeight.bold)),
+            child: const Text(
+              'Use Demo Driver',
+              style: TextStyle(
+                color: DriverColors.brandYellowText,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF2563EB),
-              foregroundColor: Colors.white,
+              backgroundColor: DriverColors.brandYellow,
+              foregroundColor: DriverColors.textPrimary,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () {
@@ -586,7 +604,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                 height: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.0,
-                  color: Color(0xFF2563EB),
+                  color: DriverColors.brandYellowText,
                 ),
               )
             else
@@ -694,8 +712,8 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _nextStep,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
-                            foregroundColor: Colors.white,
+                            backgroundColor: DriverColors.brandYellow,
+                            foregroundColor: DriverColors.textPrimary,
                             padding: const EdgeInsets.symmetric(vertical: 15),
                             elevation: 2,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -704,7 +722,10 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                               ? const SizedBox(
                                   width: 22,
                                   height: 22,
-                                  child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.5,
+                                    color: DriverColors.textPrimary,
+                                  ),
                                 )
                               : Text(
                                   _getButtonText(),
@@ -734,10 +755,11 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                         child: const Text(
                           'Sign In',
                           style: TextStyle(
-                            color: Color(0xFF2563EB),
+                            color: DriverColors.brandYellowText,
                             fontWeight: FontWeight.bold,
                             fontSize: 13,
                             decoration: TextDecoration.underline,
+                            decorationColor: DriverColors.brandYellowText,
                           ),
                         ),
                       ),
@@ -779,7 +801,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
             child: Container(
               height: 2,
               margin: const EdgeInsets.symmetric(horizontal: 4),
-              color: isPassed ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+              color: isPassed ? DriverColors.brandYellow : const Color(0xFFE2E8F0),
             ),
           );
         }
@@ -799,13 +821,13 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                 color: isCompleted
                     ? const Color(0xFF10B981)
                     : isActive
-                        ? const Color(0xFF2563EB)
+                        ? DriverColors.brandYellow
                         : const Color(0xFFF1F5F9),
                 border: Border.all(
                   color: isCompleted
                       ? const Color(0xFF10B981)
                       : isActive
-                          ? const Color(0xFF2563EB)
+                          ? DriverColors.brandYellowIcon
                           : const Color(0xFFCBD5E1),
                   width: 1.5,
                 ),
@@ -816,7 +838,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                     : Text(
                         '${stepIndex + 1}',
                         style: TextStyle(
-                          color: isActive ? Colors.white : const Color(0xFF64748B),
+                          color: isActive ? DriverColors.textPrimary : const Color(0xFF64748B),
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                         ),
@@ -1050,7 +1072,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Color(0xFF2563EB), width: 2),
+                      borderSide: const BorderSide(color: DriverColors.brandYellow, width: 2),
                     ),
                   ),
                   onChanged: (val) {
@@ -1124,7 +1146,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                 'Resend Code',
                 style: TextStyle(
                   color: _otpCountdown == 0
-                      ? const Color(0xFF2563EB)
+                      ? DriverColors.brandYellowText
                       : const Color(0xFF94A3B8),
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -1204,10 +1226,10 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                   margin: const EdgeInsets.only(right: 8),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   decoration: BoxDecoration(
-                    color: isSel ? const Color(0xFFEFF6FF) : const Color(0xFFF8FAFC),
+                    color: isSel ? DriverColors.brandYellowTint : const Color(0xFFF8FAFC),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: isSel ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+                      color: isSel ? DriverColors.brandYellow : const Color(0xFFE2E8F0),
                       width: isSel ? 1.5 : 1,
                     ),
                   ),
@@ -1215,7 +1237,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
                     child: Text(
                       exp,
                       style: TextStyle(
-                        color: isSel ? const Color(0xFF2563EB) : const Color(0xFF475569),
+                        color: isSel ? DriverColors.brandYellowText : const Color(0xFF475569),
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
@@ -1341,7 +1363,8 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
               child: Checkbox(
                 value: _agreedToTerms,
                 onChanged: (val) => setState(() => _agreedToTerms = val ?? true),
-                activeColor: const Color(0xFF2563EB),
+                activeColor: DriverColors.brandYellow,
+                checkColor: DriverColors.textPrimary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
               ),
             ),
@@ -1388,7 +1411,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-            prefixIcon: Icon(icon, color: const Color(0xFF2563EB), size: 20),
+            prefixIcon: Icon(icon, color: DriverColors.brandYellowIcon, size: 20),
             suffixIcon: suffixIcon,
             filled: true,
             fillColor: const Color(0xFFF8FAFC),
@@ -1402,7 +1425,7 @@ class _DriverRegisterScreenState extends State<DriverRegisterScreen> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+              borderSide: const BorderSide(color: DriverColors.brandYellow, width: 1.5),
             ),
           ),
         ),

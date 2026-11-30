@@ -772,8 +772,8 @@ class TripDetailsScreen extends StatelessWidget {
                       child: ElevatedButton(
                         onPressed: () => _handleAccept(context),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: DriverColors.emeraldGreen,
-                          foregroundColor: Colors.white,
+                          backgroundColor: DriverColors.brandYellow,
+                          foregroundColor: DriverColors.textPrimary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                         ),

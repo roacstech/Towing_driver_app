@@ -91,8 +91,8 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           elevation: 0,
-          backgroundColor: DriverColors.emeraldGreen,
-          foregroundColor: Colors.white,
+          backgroundColor: DriverColors.brandYellow,
+          foregroundColor: DriverColors.textPrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),

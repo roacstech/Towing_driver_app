@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../core/constants/driver_colors.dart';
 
 class SlideToActionButton extends StatefulWidget {
   final String label;
@@ -13,7 +14,7 @@ class SlideToActionButton extends StatefulWidget {
     super.key,
     required this.label,
     required this.onSlideComplete,
-    this.baseColor = const Color(0xFF2563EB),
+    this.baseColor = DriverColors.brandYellow,
     this.icon = Icons.arrow_forward_rounded,
     this.height = 54.0,
     this.enabled = true,
@@ -167,6 +168,9 @@ class _SlideToActionButtonState extends State<SlideToActionButton>
   @override
   Widget build(BuildContext context) {
     final thumbSize = widget.height - (_thumbMargin * 2);
+    final isLightBg = widget.baseColor.computeLuminance() > 0.4;
+    final foregroundColor = isLightBg ? DriverColors.textPrimary : Colors.white;
+    final thumbAccentColor = isLightBg ? DriverColors.textPrimary : widget.baseColor;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -232,8 +236,8 @@ class _SlideToActionButtonState extends State<SlideToActionButton>
                             Flexible(
                               child: Text(
                                 widget.label,
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: foregroundColor,
                                   fontSize: 14.5,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0.1,
@@ -248,17 +252,17 @@ class _SlideToActionButtonState extends State<SlideToActionButton>
                               builder: (context, child) {
                                 return Opacity(
                                   opacity: 0.45 + (_shimmerController.value * 0.55),
-                                  child: const Row(
+                                  child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Icon(
                                         Icons.chevron_right_rounded,
-                                        color: Colors.white,
+                                        color: foregroundColor,
                                         size: 16,
                                       ),
                                       Icon(
                                         Icons.chevron_right_rounded,
-                                        color: Colors.white,
+                                        color: foregroundColor,
                                         size: 16,
                                       ),
                                     ],
@@ -299,13 +303,13 @@ class _SlideToActionButtonState extends State<SlideToActionButton>
                               child: CircularProgressIndicator(
                                 strokeWidth: 2.2,
                                 valueColor: AlwaysStoppedAnimation<Color>(
-                                  widget.baseColor,
+                                  thumbAccentColor,
                                 ),
                               ),
                             )
                           : Icon(
                               widget.icon,
-                              color: widget.baseColor,
+                              color: thumbAccentColor,
                               size: 22,
                             ),
                     ),

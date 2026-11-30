@@ -362,8 +362,8 @@ class _IncomingJobDialogState extends State<IncomingJobDialog> {
                         DriverJobService().acceptJob(widget.job);
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: DriverColors.emeraldGreen,
-                        foregroundColor: Colors.white,
+                        backgroundColor: DriverColors.brandYellow,
+                        foregroundColor: DriverColors.textPrimary,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),

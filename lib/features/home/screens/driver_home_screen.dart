@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/driver_colors.dart';
 import '../../jobs/models/tow_job.dart';
 import '../../jobs/screens/request_list_screen.dart';
 import '../../jobs/screens/trip_details_screen.dart';
@@ -840,7 +841,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                                       Container(
                                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFF2563EB),
+                                          color: DriverColors.brandYellow,
                                           borderRadius: BorderRadius.circular(12),
                                         ),
                                         child: const Row(
@@ -849,13 +850,13 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                                             Text(
                                               'Resume',
                                               style: TextStyle(
-                                                color: Colors.white,
+                                                color: DriverColors.textPrimary,
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w800,
                                               ),
                                             ),
                                             SizedBox(width: 4),
-                                            Icon(Icons.arrow_forward_ios_rounded, size: 10, color: Colors.white),
+                                            Icon(Icons.arrow_forward_ios_rounded, size: 10, color: DriverColors.textPrimary),
                                           ],
                                         ),
                                       ),
@@ -1119,8 +1120,8 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                 style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.bold),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
-                foregroundColor: Colors.white,
+                backgroundColor: DriverColors.brandYellow,
+                foregroundColor: DriverColors.textPrimary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 elevation: 0,
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/driver_colors.dart';
 import '../../../core/services/driver_sound_service.dart';
 import '../../jobs/models/tow_job.dart';
 import '../../jobs/services/driver_job_service.dart';
@@ -685,14 +686,14 @@ class _SwipeableRequestCardState extends State<SwipeableRequestCard>
                                 child: Ink(
                                   decoration: BoxDecoration(
                                     gradient: const LinearGradient(
-                                      colors: [Color(0xFF10B981), Color(0xFF059669)],
+                                      colors: [DriverColors.brandYellow, DriverColors.brandYellowDark],
                                       begin: Alignment.topCenter,
                                       end: Alignment.bottomCenter,
                                     ),
                                     borderRadius: BorderRadius.circular(26),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: const Color(0xFF10B981).withValues(alpha: 0.38),
+                                        color: DriverColors.brandYellow.withValues(alpha: 0.38),
                                         blurRadius: 14,
                                         offset: const Offset(0, 4),
                                       ),
@@ -703,14 +704,14 @@ class _SwipeableRequestCardState extends State<SwipeableRequestCard>
                                     children: [
                                       Icon(
                                         Icons.check_rounded,
-                                        color: Colors.white,
+                                        color: DriverColors.textPrimary,
                                         size: 22,
                                       ),
                                       SizedBox(width: 8),
                                       Text(
                                         'Accept',
                                         style: TextStyle(
-                                          color: Colors.white,
+                                          color: DriverColors.textPrimary,
                                           fontSize: 16.5,
                                           fontWeight: FontWeight.w800,
                                           letterSpacing: 0.2,

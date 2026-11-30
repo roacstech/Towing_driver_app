@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/driver_colors.dart';
 
 class FaqGuidelinesScreen extends StatefulWidget {
   const FaqGuidelinesScreen({super.key});
@@ -338,10 +339,11 @@ class _FaqGuidelinesScreenState extends State<FaqGuidelinesScreen> {
                       const SnackBar(content: Text('Connecting to 24/7 Driver Support Agent...')),
                     );
                   },
-                  icon: const Icon(Icons.headset_mic_rounded, size: 16, color: Colors.white),
-                  label: const Text('Contact Support', style: TextStyle(color: Colors.white, fontSize: 12.5)),
+                  icon: const Icon(Icons.headset_mic_rounded, size: 16, color: DriverColors.textPrimary),
+                  label: const Text('Contact Support', style: TextStyle(color: DriverColors.textPrimary, fontSize: 12.5, fontWeight: FontWeight.w700)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
+                    backgroundColor: DriverColors.brandYellow,
+                    foregroundColor: DriverColors.textPrimary,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   ),

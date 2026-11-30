@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../core/constants/driver_colors.dart';
 import '../../jobs/models/tow_job.dart';
 import 'swipeable_request_card.dart';
 
@@ -240,14 +241,14 @@ class CenteredLayeredCardStack extends StatelessWidget {
                 child: Ink(
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFF10B981), Color(0xFF059669)],
+                      colors: [DriverColors.brandYellow, DriverColors.brandYellowDark],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                     ),
                     borderRadius: BorderRadius.circular(25),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF10B981).withValues(alpha: 0.35),
+                        color: DriverColors.brandYellow.withValues(alpha: 0.35),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -256,12 +257,12 @@ class CenteredLayeredCardStack extends StatelessWidget {
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.bolt_rounded, color: Colors.white, size: 22),
+                      Icon(Icons.bolt_rounded, color: DriverColors.textPrimary, size: 22),
                       SizedBox(width: 8),
                       Text(
                         'Go Online Now',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: DriverColors.textPrimary,
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
                         ),

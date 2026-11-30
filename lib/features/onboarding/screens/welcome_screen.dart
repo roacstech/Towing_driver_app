@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/driver_colors.dart';
 import '../../navigation/screens/driver_main_shell.dart';
 
 class DriverWelcomeScreen extends StatefulWidget {
@@ -159,11 +160,11 @@ class _DriverWelcomeScreenState extends State<DriverWelcomeScreen> {
                           width: 64,
                           height: 64,
                           decoration: BoxDecoration(
-                            color: AppColors.primaryOrange,
+                            color: DriverColors.brandYellow,
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.primaryOrange
+                                color: DriverColors.brandYellow
                                     .withValues(alpha: 0.42),
                                 blurRadius: 18,
                                 offset: const Offset(0, 7),
@@ -177,13 +178,13 @@ class _DriverWelcomeScreenState extends State<DriverWelcomeScreen> {
                                   ? const Icon(
                                       Icons.check_rounded,
                                       key: ValueKey('check'),
-                                      color: Colors.white,
+                                      color: DriverColors.textPrimary,
                                       size: 32,
                                     )
                                   : const Icon(
                                       Icons.arrow_forward_rounded,
                                       key: ValueKey('arrow'),
-                                      color: Colors.white,
+                                      color: DriverColors.textPrimary,
                                       size: 28,
                                     ),
                             ),

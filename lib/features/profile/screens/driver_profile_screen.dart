@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/driver_colors.dart';
 import '../../../core/localization/driver_language_service.dart';
 import '../../auth/screens/driver_login_screen.dart';
 import '../../auth/services/driver_auth_service.dart';
@@ -331,11 +332,6 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
                     );
                   },
                 ),
-                _buildMenuItem(
-                  icon: Icons.translate_rounded,
-                  title: 'language_settings'.tr,
-                  onTap: () => _showLanguageDialog(context),
-                ),
 
                 const SizedBox(height: 32),
 
@@ -506,11 +502,12 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
               child: ElevatedButton(
                 onPressed: () => Navigator.pop(ctx),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
+                  backgroundColor: DriverColors.brandYellow,
+                  foregroundColor: DriverColors.textPrimary,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
-                child: const Text('Close', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                child: const Text('Close', style: TextStyle(color: DriverColors.textPrimary, fontWeight: FontWeight.bold)),
               ),
             ),
           ],
@@ -684,10 +681,11 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pop(ctx),
-                  icon: const Icon(Icons.download_rounded, size: 18, color: Colors.white),
-                  label: const Text('Download Digital ID', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                  icon: const Icon(Icons.download_rounded, size: 18, color: DriverColors.textPrimary),
+                  label: const Text('Download Digital ID', style: TextStyle(color: DriverColors.textPrimary, fontWeight: FontWeight.bold)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
+                    backgroundColor: DriverColors.brandYellow,
+                    foregroundColor: DriverColors.textPrimary,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
@@ -755,11 +753,12 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
               child: ElevatedButton(
                 onPressed: () => Navigator.pop(ctx),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
+                  backgroundColor: DriverColors.brandYellow,
+                  foregroundColor: DriverColors.textPrimary,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
-                child: const Text('Done', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                child: const Text('Done', style: TextStyle(color: DriverColors.textPrimary, fontWeight: FontWeight.bold)),
               ),
             ),
           ],
@@ -794,69 +793,6 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
             style: const TextStyle(fontSize: 11, color: Color(0xFF6B7280)),
           ),
         ],
-      ),
-    );
-  }
-
-  void _showLanguageDialog(BuildContext context) {
-    final languages = ['English', 'हिन्दी (Hindi)', 'தமிழ் (Tamil)', 'తెలుగు (Telugu)', 'ಕನ್ನಡ (Kannada)'];
-    showDialog(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Row(
-            children: [
-              const Icon(Icons.translate_rounded, color: Colors.black),
-              const SizedBox(width: 10),
-              Text('select_language'.tr, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: languages.map((lang) {
-              final isSelected = DriverLanguageService().currentLanguage == lang;
-              return InkWell(
-                onTap: () async {
-                  final messenger = ScaffoldMessenger.of(context);
-                  await DriverLanguageService().setLanguage(lang);
-                  if (ctx.mounted) Navigator.pop(ctx);
-                  if (mounted) {
-                    setState(() {});
-                    messenger.showSnackBar(
-                      SnackBar(
-                        content: Text('lang_updated'.tr),
-                        backgroundColor: Colors.black87,
-                        duration: const Duration(seconds: 2),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
-                  }
-                },
-                borderRadius: BorderRadius.circular(10),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        lang,
-                        style: TextStyle(
-                          fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
-                          color: isSelected ? Colors.black : const Color(0xFF4B5563),
-                          fontSize: 14.5,
-                        ),
-                      ),
-                      if (isSelected)
-                        const Icon(Icons.check_circle_rounded, color: Colors.black, size: 20),
-                    ],
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-        ),
       ),
     );
   }
@@ -1018,8 +954,8 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
                 },
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
-                  backgroundColor: const Color(0xFFFFC000),
-                  foregroundColor: Colors.black,
+                  backgroundColor: DriverColors.brandYellow,
+                  foregroundColor: DriverColors.textPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(28),
                   ),
@@ -1029,7 +965,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: Colors.black,
+                    color: DriverColors.textPrimary,
                   ),
                 ),
               ),

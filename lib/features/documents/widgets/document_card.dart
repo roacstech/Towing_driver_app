@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/driver_colors.dart';
 import '../models/driver_document.dart';
 
 class DocumentCard extends StatelessWidget {
@@ -15,6 +16,10 @@ class DocumentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isVerified = document.status == DocumentStatus.verified;
+    final badgeAccentColor =
+        isVerified ? const Color(0xFF8C6200) : document.statusColor;
+
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
@@ -48,15 +53,19 @@ class DocumentCard extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: document.statusColor.withValues(alpha: 0.12),
+                    color: isVerified
+                        ? DriverColors.brandCream
+                        : document.statusColor.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: document.statusColor.withValues(alpha: 0.3),
+                      color: isVerified
+                          ? DriverColors.brandYellow.withValues(alpha: 0.55)
+                          : document.statusColor.withValues(alpha: 0.3),
                     ),
                   ),
                   child: Icon(
                     document.icon,
-                    color: document.statusColor,
+                    color: badgeAccentColor,
                     size: 22,
                   ),
                 ),
@@ -124,10 +133,14 @@ class DocumentCard extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: isVerified
+                    ? DriverColors.brandCream
+                    : const Color(0xFFF8FAFC),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: document.statusColor.withValues(alpha: 0.25),
+                  color: isVerified
+                      ? DriverColors.brandYellow.withValues(alpha: 0.55)
+                      : document.statusColor.withValues(alpha: 0.25),
                 ),
               ),
               child: Row(
@@ -139,13 +152,13 @@ class DocumentCard extends StatelessWidget {
                       Icon(
                         document.statusIcon,
                         size: 15,
-                        color: document.statusColor,
+                        color: badgeAccentColor,
                       ),
                       const SizedBox(width: 6),
                       Text(
                         document.statusLabel,
                         style: TextStyle(
-                          color: document.statusColor,
+                          color: badgeAccentColor,
                           fontSize: 11.5,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.5,
@@ -294,9 +307,9 @@ class DocumentCard extends StatelessWidget {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: DriverColors.brandYellow,
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFFBFDBFE)),
+                            border: Border.all(color: DriverColors.brandYellowDark),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
@@ -310,7 +323,7 @@ class DocumentCard extends StatelessWidget {
                               Text(
                                 'Replace',
                                 style: TextStyle(
-                                  color: Color(0xFF2563EB),
+                                  color: DriverColors.textPrimary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -326,8 +339,8 @@ class DocumentCard extends StatelessWidget {
                     child: ElevatedButton.icon(
                       onPressed: onUpload,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2563EB),
-                        foregroundColor: Colors.white,
+                        backgroundColor: DriverColors.brandYellow,
+                        foregroundColor: DriverColors.textPrimary,
                         elevation: 0,
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(

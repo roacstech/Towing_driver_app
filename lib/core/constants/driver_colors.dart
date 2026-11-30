@@ -52,6 +52,14 @@ class DriverColors {
   static const Color amberTint = Color(0xFFFFFBEB);
   static const Color amberBorder = Color(0xFFFDE68A);
 
+  // Brand Gold / Dark Yellow (Auth UI & Primary Action Testing)
+  static const Color brandYellow = Color(0xFFFBC02D);
+  static const Color brandYellowDark = Color(0xFFE5A910);
+  static const Color brandYellowIcon = Color(0xFFB88200);
+  static const Color brandYellowText = Color(0xFF9E6F00);
+  static const Color brandYellowTint = Color(0xFFFFF8E1);
+  static const Color brandCream = Color(0xFFFFF9C4);
+
   // UI Design Mockup Tokens
   static const Color statusOnlineBg = Color(0xFFDCFCE7);
   static const Color statusOnlineText = Color(0xFF15803D);

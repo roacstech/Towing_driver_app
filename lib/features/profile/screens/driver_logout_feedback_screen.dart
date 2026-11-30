@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/driver_colors.dart';
 import '../../auth/screens/driver_login_screen.dart';
 import '../../auth/services/driver_auth_service.dart';
 
@@ -314,8 +315,8 @@ class _DriverLogoutFeedbackScreenState extends State<DriverLogoutFeedbackScreen>
                     : _processLogout,
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
-                  backgroundColor: const Color(0xFFFFC000),
-                  foregroundColor: Colors.black,
+                  backgroundColor: DriverColors.brandYellow,
+                  foregroundColor: DriverColors.textPrimary,
                   disabledBackgroundColor: const Color(0xFFE5E7EB),
                   disabledForegroundColor: const Color(0xFF9CA3AF),
                   shape: RoundedRectangleBorder(

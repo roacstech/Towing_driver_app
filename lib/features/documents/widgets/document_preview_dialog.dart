@@ -313,8 +313,8 @@ class DocumentPreviewDialog extends StatelessWidget {
                         onReplace();
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2563EB),
-                        foregroundColor: Colors.white,
+                        backgroundColor: DriverColors.brandYellow,
+                        foregroundColor: DriverColors.textPrimary,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),

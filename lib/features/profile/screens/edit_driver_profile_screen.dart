@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/driver_colors.dart';
 import '../../auth/services/driver_auth_service.dart';
 import '../../jobs/services/driver_job_service.dart';
 
@@ -353,7 +354,8 @@ class _EditDriverProfileScreenState extends State<EditDriverProfileScreen> {
                   onPressed: _isSaving ? null : _saveProfile,
                   style: ElevatedButton.styleFrom(
                     elevation: 0,
-                    backgroundColor: Colors.black,
+                    backgroundColor: DriverColors.brandYellow,
+                    foregroundColor: DriverColors.textPrimary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(28),
                     ),
@@ -364,7 +366,7 @@ class _EditDriverProfileScreenState extends State<EditDriverProfileScreen> {
                           height: 22,
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
-                            color: Colors.white,
+                            color: DriverColors.textPrimary,
                           ),
                         )
                       : const Text(
@@ -372,7 +374,7 @@ class _EditDriverProfileScreenState extends State<EditDriverProfileScreen> {
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                            color: DriverColors.textPrimary,
                           ),
                         ),
                 ),

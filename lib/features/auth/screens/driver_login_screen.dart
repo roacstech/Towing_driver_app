@@ -57,8 +57,14 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
     });
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Demo driver partner credentials loaded!'),
-        backgroundColor: DriverColors.primaryOrange,
+        content: Text(
+          'Demo driver partner credentials loaded!',
+          style: TextStyle(
+            color: DriverColors.textPrimary,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        backgroundColor: DriverColors.brandYellow,
         duration: Duration(seconds: 2),
       ),
     );
@@ -197,7 +203,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
-            Icon(Icons.vpn_key_rounded, color: Color(0xFF2563EB), size: 24),
+            Icon(Icons.vpn_key_rounded, color: DriverColors.brandYellowIcon, size: 24),
             SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -254,12 +260,18 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                 MaterialPageRoute(builder: (c) => const DriverMainShell()),
               );
             },
-            child: const Text('Use Demo Driver', style: TextStyle(color: Color(0xFF2563EB), fontWeight: FontWeight.bold)),
+            child: const Text(
+              'Use Demo Driver',
+              style: TextStyle(
+                color: DriverColors.brandYellowText,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF2563EB),
-              foregroundColor: Colors.white,
+              backgroundColor: DriverColors.brandYellow,
+              foregroundColor: DriverColors.textPrimary,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () {
@@ -315,7 +327,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                 height: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.0,
-                  color: Color(0xFF2563EB),
+                  color: DriverColors.brandYellowText,
                 ),
               )
             else
@@ -356,14 +368,14 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                       height: 80,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
+                          colors: [DriverColors.brandYellow, DriverColors.brandYellowDark],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF2563EB).withValues(alpha: 0.35),
+                            color: DriverColors.brandYellow.withValues(alpha: 0.35),
                             blurRadius: 20,
                             offset: const Offset(0, 6),
                           ),
@@ -371,7 +383,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                       ),
                       child: const Icon(
                         Icons.fire_truck_rounded,
-                        color: Colors.white,
+                        color: DriverColors.textPrimary,
                         size: 42,
                       ),
                     ),
@@ -383,7 +395,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                     'ROACS DISPATCH',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Color(0xFF2563EB),
+                      color: DriverColors.brandYellowText,
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 2.0,
@@ -445,7 +457,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                           decoration: InputDecoration(
                             hintText: 'e.g. DRV-7701 or email',
                             hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-                            prefixIcon: const Icon(Icons.badge_outlined, color: Color(0xFF2563EB), size: 20),
+                            prefixIcon: const Icon(Icons.badge_outlined, color: DriverColors.brandYellowIcon, size: 20),
                             filled: true,
                             fillColor: const Color(0xFFF8FAFC),
                             border: OutlineInputBorder(
@@ -458,7 +470,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
-                              borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                              borderSide: const BorderSide(color: DriverColors.brandYellow, width: 1.5),
                             ),
                           ),
                         ),
@@ -482,7 +494,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                           decoration: InputDecoration(
                             hintText: 'Enter your password',
                             hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-                            prefixIcon: const Icon(Icons.lock_outline, color: Color(0xFF2563EB), size: 20),
+                            prefixIcon: const Icon(Icons.lock_outline, color: DriverColors.brandYellowIcon, size: 20),
                             suffixIcon: IconButton(
                               icon: Icon(
                                 _obscurePassword ? Icons.visibility_off : Icons.visibility,
@@ -505,7 +517,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
-                              borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+                              borderSide: const BorderSide(color: DriverColors.brandYellow, width: 1.5),
                             ),
                           ),
                         ),
@@ -525,7 +537,8 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                                     onChanged: (val) {
                                       setState(() => _rememberMe = val ?? true);
                                     },
-                                    activeColor: const Color(0xFF2563EB),
+                                    activeColor: DriverColors.brandYellow,
+                                    checkColor: DriverColors.textPrimary,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                                   ),
                                 ),
@@ -548,7 +561,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                               child: const Text(
                                 'Forgot password?',
                                 style: TextStyle(
-                                  color: Color(0xFF2563EB),
+                                  color: DriverColors.brandYellowText,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -601,8 +614,8 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                         ElevatedButton(
                           onPressed: _isLoading ? null : _handleLogin,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2563EB),
-                            foregroundColor: Colors.white,
+                            backgroundColor: DriverColors.brandYellow,
+                            foregroundColor: DriverColors.textPrimary,
                             minimumSize: const Size.fromHeight(52),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                             elevation: 2,
@@ -613,7 +626,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                                   height: 24,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2.5,
-                                    color: Colors.white,
+                                    color: DriverColors.textPrimary,
                                   ),
                                 )
                               : const Text(
@@ -697,10 +710,11 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                         child: const Text(
                           'Join Fleet',
                           style: TextStyle(
-                            color: Color(0xFF2563EB),
+                            color: DriverColors.brandYellowText,
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                             decoration: TextDecoration.underline,
+                            decorationColor: DriverColors.brandYellowText,
                           ),
                         ),
                       ),

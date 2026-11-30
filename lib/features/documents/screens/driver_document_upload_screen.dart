@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/driver_colors.dart';
 import '../models/driver_document.dart';
 import '../widgets/document_card.dart';
 import '../widgets/document_preview_dialog.dart';
@@ -221,8 +222,8 @@ class _DriverDocumentUploadScreenState
                     Navigator.of(context).pop();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
-                    foregroundColor: Colors.white,
+                    backgroundColor: DriverColors.brandYellow,
+                    foregroundColor: DriverColors.textPrimary,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -290,11 +291,12 @@ class _DriverDocumentUploadScreenState
               child: ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
+                  backgroundColor: DriverColors.brandYellow,
+                  foregroundColor: DriverColors.textPrimary,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
-                child: const Text('Got It', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                child: const Text('Got It', style: TextStyle(color: DriverColors.textPrimary, fontWeight: FontWeight.bold)),
               ),
             ),
           ],
@@ -656,8 +658,8 @@ class _DriverDocumentUploadScreenState
             child: ElevatedButton.icon(
               onPressed: _submitAllDocuments,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2563EB),
-                foregroundColor: Colors.white,
+                backgroundColor: DriverColors.brandYellow,
+                foregroundColor: DriverColors.textPrimary,
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(

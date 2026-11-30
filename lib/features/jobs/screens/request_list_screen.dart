@@ -158,8 +158,8 @@ class _RequestListScreenState extends State<RequestListScreen> {
                         style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: DriverColors.emeraldGreen,
-                        foregroundColor: Colors.white,
+                        backgroundColor: DriverColors.brandYellow,
+                        foregroundColor: DriverColors.textPrimary,
                         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20),
@@ -748,14 +748,14 @@ class _RequestListScreenState extends State<RequestListScreen> {
                                 child: Ink(
                                   decoration: BoxDecoration(
                                     gradient: const LinearGradient(
-                                      colors: [Color(0xFF10B981), Color(0xFF059669)],
+                                      colors: [DriverColors.brandYellow, DriverColors.brandYellowDark],
                                       begin: Alignment.topCenter,
                                       end: Alignment.bottomCenter,
                                     ),
                                     borderRadius: BorderRadius.circular(26),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: const Color(0xFF10B981).withValues(alpha: 0.38),
+                                        color: DriverColors.brandYellow.withValues(alpha: 0.38),
                                         blurRadius: 14,
                                         offset: const Offset(0, 4),
                                       ),
@@ -766,14 +766,14 @@ class _RequestListScreenState extends State<RequestListScreen> {
                                     children: [
                                       Icon(
                                         Icons.check_rounded,
-                                        color: Colors.white,
+                                        color: DriverColors.textPrimary,
                                         size: 22,
                                       ),
                                       SizedBox(width: 8),
                                       Text(
                                         'Accept',
                                         style: TextStyle(
-                                          color: Colors.white,
+                                          color: DriverColors.textPrimary,
                                           fontSize: 16.5,
                                           fontWeight: FontWeight.w800,
                                           letterSpacing: 0.2,

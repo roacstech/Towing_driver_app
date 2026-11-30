@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' hide Path;
+import '../../../core/constants/driver_colors.dart';
 import '../../auth/screens/driver_login_screen.dart';
 import '../../auth/services/driver_auth_service.dart';
 import '../../documents/screens/driver_document_upload_screen.dart';
@@ -257,8 +258,8 @@ class _DashboardScreenState extends State<DashboardScreen>
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF4800),
-              foregroundColor: Colors.white,
+              backgroundColor: DriverColors.brandYellow,
+              foregroundColor: DriverColors.textPrimary,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
             child: const Text('Start Navigation'),
@@ -583,8 +584,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                           );
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFF4800),
-                          foregroundColor: Colors.white,
+                          backgroundColor: DriverColors.brandYellow,
+                          foregroundColor: DriverColors.textPrimary,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         ),
                         child: const Text('Open Active Route'),
@@ -1364,8 +1365,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                 ElevatedButton(
                   onPressed: () => _handleAcceptRequest(req),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF4800),
-                    foregroundColor: Colors.white,
+                    backgroundColor: DriverColors.brandYellow,
+                    foregroundColor: DriverColors.textPrimary,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     minimumSize: Size.zero,

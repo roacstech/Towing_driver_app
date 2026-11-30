@@ -1273,11 +1273,9 @@ class _ActiveJobScreenState extends State<ActiveJobScreen> {
       case JobStatus.pending:
       case JobStatus.pendingAdminDispatch:
       case JobStatus.accepted:
-        return DriverColors.electricBlue;
       case JobStatus.arrived:
-        return DriverColors.navy900;
       case JobStatus.towing:
-        return DriverColors.emeraldGreen;
+        return DriverColors.brandYellow;
       case JobStatus.completed:
         return DriverColors.emeraldGreen;
       case JobStatus.cancelled:
@@ -1357,8 +1355,8 @@ class _ActiveJobScreenState extends State<ActiveJobScreen> {
                   Navigator.of(context).popUntil((route) => route.isFirst); // back to driver home
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF10B981),
-                  foregroundColor: Colors.white,
+                  backgroundColor: DriverColors.brandYellow,
+                  foregroundColor: DriverColors.textPrimary,
                   elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),

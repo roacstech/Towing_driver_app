@@ -262,18 +262,18 @@ class CustomerCancelledDialog extends StatelessWidget {
                   Navigator.of(context).pop();
                   onDismiss?.call();
                 },
-                icon: const Icon(Icons.radar_rounded, size: 20, color: Colors.white),
+                icon: const Icon(Icons.radar_rounded, size: 20, color: DriverColors.textPrimary),
                 label: const Text(
                   'Back to Radar',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                    color: DriverColors.textPrimary,
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: DriverColors.navy900,
-                  foregroundColor: Colors.white,
+                  backgroundColor: DriverColors.brandYellow,
+                  foregroundColor: DriverColors.textPrimary,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
